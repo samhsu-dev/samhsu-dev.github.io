@@ -20,5 +20,15 @@
     "source": "https://raw.githubusercontent.com/twbs/icons/829d2bc2b87543c7d781c815ca4f0feee8cf9e45/icons/",
     "license": "MIT; LICENSE.txt",
     "modification": "Fill changed to JHU Heritage Blue (#002d72)."
+  },
+  "presentation_icons": {
+    "project": "Bootstrap Icons",
+    "revision": "829d2bc2b87543c7d781c815ca4f0feee8cf9e45",
+    "files": [
+      "search.svg"
+    ],
+    "source": "https://raw.githubusercontent.com/twbs/icons/829d2bc2b87543c7d781c815ca4f0feee8cf9e45/icons/",
+    "license": "MIT; LICENSE.txt",
+    "modification": "Fill changed to JHU Heritage Blue (#002d72)."
   }
 }

@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CoBrA method example</title><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="cobra-demo.css"><link rel="stylesheet" href="method-demo.css"></head><body><!-- Demo markup derived from the homepage; uses the same graph and interaction scripts. --><details class="demo-disclosure" id="cobra-demo-details">
+      <summary>How CoBrA works <span>Resolve dynamic calls, then check the data flow</span></summary>
+    <div class="cobra-demo">
+      <div class="demo-toolbar">
+        <span class="demo-toolbar-label"><img class="demo-logo" src="assets/cobra.png" width="40" height="40" alt="CoBrA">Which paths can this request take?</span>
+        <div class="context-options" role="group" aria-label="Choose a calling context">
+          <button type="button" data-context="feed" aria-pressed="true">Feed call</button>
+          <button type="button" data-context="admin" aria-pressed="false">Admin call</button>
+        </div>
+      </div>
+      <div class="phase-controls" role="group" aria-label="CoBrA analysis phases">
+        <button type="button" data-phase="0" aria-pressed="true"><span>Phase I</span>Dependency generation</button>
+        <button type="button" data-phase="1" aria-pressed="false"><span>Phase II</span>Call paths generation</button>
+        <button type="button" data-phase="2" aria-pressed="false"><span>Phase III</span>Vulnerabilities detection</button>
+      </div>
+      <div class="phase-takeaway"><h4 id="phase-heading"></h4><p id="cobra-result" aria-live="polite"></p></div>
+
+      <div class="demo-panels">
+        <div class="demo-code-panel"><p class="demo-code-label">PHP</p><pre class="demo-code" aria-label="Simplified PHP example"><code id="cobra-code"></code></pre></div>
+        <div class="demo-graph-panel">
+          <p class="demo-graph-label" id="graph-label">Dependencies within controller</p>
+          <p class="target-label" id="target-label">$action . "_controller" → ?</p>
+          <div class="call-graph" id="cobra-graph" data-presentation="true" role="img" aria-label="Analysis graph; the current phase and result are described in adjacent text."></div>
+        </div>
+      </div>
+      <div class="demo-nav"><button id="cobra-next" type="button">Next: Phase II →</button></div>
+      <details class="technical-details"><summary>Phase details: input, method and output</summary>
+      <dl class="phase-explanation"><dt>Input</dt><dd id="phase-input"></dd><dt>Method</dt><dd id="phase-method"></dd><dt>Output</dt><dd id="phase-output"></dd></dl>
+      </details>
+<details class="technical-details"><summary>Full reduced PHP example</summary><pre class="full-code"><code id="cobra-full-code"></code></pre></details>
+</div>
+<p class="demo-caption">Adapted from the <a href="https://www.yinzhicao.org/COBRA/cobra.pdf">paper’s Emoncms example</a>; parsing, database setup and the other engine’s body are omitted. Predefined analysis states; no PHP or CoBrA execution.</p>
+</details><script>window.translateSiteText=t=>t;</script><script src="vendor/cytoscape-3.34.4.min.js"></script><script src="cobra-graph.js"></script><script src="cobra-demo.js"></script><script>document.getElementById('cobra-demo-details').open=true;</script></body></html>

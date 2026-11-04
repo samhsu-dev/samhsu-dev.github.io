@@ -1,0 +1,75 @@
+{
+  "cobra": {
+    "source": "https://www.yinzhicao.org/COBRA/cobra.pdf#page=9",
+    "table": 4,
+    "metric": "Recomputed from Table 4 counts: precision=TP/(TP+FP), recall=TP/(TP+FN). Reported percentages are inconsistent with counts.",
+    "dataset": "PHPTarpits, pattern-level",
+    "tools": [
+      "CoBrA",
+      "RIPS",
+      "Joern",
+      "TChecker",
+      "NAVEX"
+    ],
+    "precision": [
+      99.69969969969969,
+      52.45183887915937,
+      50.712489522212906,
+      51.76252319109462,
+      61.12676056338028
+    ],
+    "recall": [
+      88.65153538050734,
+      79.97329773030708,
+      80.77436582109479,
+      74.49933244325767,
+      28.933333333333334
+    ],
+    "tp": [
+      664,
+      599,
+      605,
+      558,
+      217
+    ],
+    "fp": [
+      2,
+      543,
+      588,
+      520,
+      138
+    ],
+    "fn": [
+      85,
+      150,
+      144,
+      191,
+      533
+    ]
+  },
+  "fast": {
+    "source": "https://www.yinzhicao.org/FAST/ODGen-FAST.pdf#page=10",
+    "table": 3,
+    "metric": "100 minus reported FP/FN percentages",
+    "precision_dataset": "reports on first 10K real-world Node.js packages",
+    "recall_dataset": "known-vulnerability benchmark",
+    "tools": [
+      "FAST-det",
+      "FAST-exp",
+      "ODGen",
+      "CodeQL"
+    ],
+    "precision": [
+      88.2,
+      100,
+      76.7,
+      72.2
+    ],
+    "recall": [
+      83.4,
+      41.7,
+      56.3,
+      64.7
+    ]
+  }
+}

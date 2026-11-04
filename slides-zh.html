@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>研究总览 · Yichao Xu</title><link rel="stylesheet" href="vendor/reveal-5.2.1.css"><link rel="stylesheet" href="slides.css"><link rel="stylesheet" href="slides-evidence.css"></head>
+<body>
+<nav class="deck-nav" aria-label="Presentation navigation"><a href="index-zh.html">Yichao Xu / 主页</a><div><a id="language-link" href="slides.html" lang="en">English</a><button onclick="Reveal.toggleOverview()">总览</button><button onclick="document.documentElement.requestFullscreen?.()">全屏</button><a href="?print-pdf">打印 / PDF</a></div></nav>
+<nav class="chapter-nav" aria-label="研究章节"><a href="#/questions" data-chapter="questions"><img class="rail-icon" src="assets/icons/diagram-3.svg" width="22" height="22" alt="" aria-hidden="true">01 · 研究地图</a><a href="#/results" data-chapter="results"><img class="rail-icon" src="assets/icons/code-slash.svg" width="22" height="22" alt="" aria-hidden="true">02 · 已有基础</a><a href="#/business-rules" data-chapter="business-rules"><img class="rail-icon" src="assets/icons/journal-text.svg" width="22" height="22" alt="" aria-hidden="true">03 · 当前研究</a><a href="#/next-question" data-chapter="next-question"><img class="rail-icon" src="assets/icons/search.svg" width="22" height="22" alt="" aria-hidden="true">04 · 研究展望</a><a href="#/takeaways" data-chapter="takeaways"><img class="rail-icon" src="assets/icons/file-earmark-text.svg" width="22" height="22" alt="" aria-hidden="true">05 · 总结</a><a href="#/agentic-security" data-chapter="agentic-security">额外兴趣</a></nav>
+<div class="reveal"><div class="slides">
+<section id="overview" class="cover" data-chapter="questions">
+<p class="eyebrow">研究总览</p>
+<h1>从程序行为，<br>到业务意图</h1>
+<p class="lead">程序分析与智能体辅助的漏洞发现</p>
+<div class="cover-journey"><svg viewBox="0 0 440 470" aria-hidden="true"><path class="journey-trunk" d="M21 52 C180 52 -6 226 101 226 S296 400 181 400"/><path class="journey-branch" d="M21 52 C-5 140 95 130 80 182 M101 226 C315 170 350 245 388 180 M181 400 C400 440 380 350 422 380"/><g class="journey-dots"><circle cx="80" cy="182" r="5"/><circle cx="388" cy="180" r="5"/><circle cx="422" cy="380" r="5"/></g></svg><a class="journey-node journey-1" href="#/results"><span class="journey-number">01</span><span><strong>追踪路径</strong><small>理解程序实际行为</small><em>查看研究 ↗</em></span></a><a class="journey-node journey-2" href="#/logic-vulnerabilities"><span class="journey-number">02</span><span><strong>检验规则</strong><small>判断业务结果是否违规</small><em>查看研究 ↗</em></span></a><a class="journey-node journey-3" href="#/next-question"><span class="journey-number">03</span><span><strong>研究进展</strong><small>Kestrel · 初步成果</small><em>查看研究 ↗</em></span></a></div>
+<div class="cover-bottom"><div><strong>Yichao Xu</strong><p>PhD<br>导师：Yinzhi Cao</p></div><img src="assets/identity-background.png" alt="Graph and Johns Hopkins shield"></div>
+<p class="footnote">研究总览 · 方向键翻页 · Esc 查看全部页面</p>
+</section>
+<section id="questions" data-chapter="questions">
+<p class="eyebrow">研究地图 / 主线与未来兴趣</p><h2>追踪路径 → 检验规则 → 研究进展</h2>
+<p class="map-question">研究主线：理解程序实际会做什么，检验这些行为是否符合业务规则。</p>
+<div class="research-map"><article class="map-main"><p class="map-label">主线 · 程序分析与智能体辅助安全分析</p><div class="map-stages">
+<a href="#/results"><span class="map-stage-label"><img class="deck-icon" src="assets/icons/diagram-3.svg" width="22" height="22" alt="" aria-hidden="true">已有基础</span><h3>追踪输入路径</h3><p>CoBrA · FAST</p><small>例如：用户输入被直接拼入数据库查询</small></a>
+<a href="#/logic-vulnerabilities"><span class="map-stage-label"><img class="deck-icon" src="assets/icons/journal-text.svg" width="22" height="22" alt="" aria-hidden="true">当前研究</span><h3>检验业务规则</h3><p>智能体辅助逻辑漏洞研究</p><small>检查应用是否接受违规业务结果</small></a>
+<a href="#/next-question"><span class="map-stage-label"><img class="deck-icon" src="assets/icons/search.svg" width="22" height="22" alt="" aria-hidden="true">研究进展</span><h3>Kestrel</h3><p>正在推进的研究</p><small>已披露大型开源项目漏洞</small></a></div></article>
+<article class="map-related"><p class="map-label"><img class="deck-icon" src="assets/icons/robot.svg" width="22" height="22" alt="" aria-hidden="true">额外未来兴趣 · 智能体系统自身的安全</p><a href="#/agentic-security"><h3>上下文、行动与授权边界</h3><p>独立故事线：从模型响应，探索智能体的行动与授权边界</p></a></article></div>
+<p class="footnote">点击节点跳转。主线围绕应用漏洞发现展开；智能体自身的安全作为额外未来兴趣。</p>
+</section>
+<section id="results" class="comparison-slide" data-chapter="results"><p class="eyebrow">已有基础 / 对比证据</p><h2>CoBrA：减少动态 PHP 分析中的误报与漏报</h2><div class="evidence-layout"><figure><div class="project-heading"><img src="assets/cobra.png" alt="CoBrA logo"><div><h3>CoBrA</h3><span>ICSE 2026</span></div></div><img class="comparison-chart" src="assets/charts/cobra-comparison.svg" alt="PHPTarpits · 模式级评估 · 越高越好"><figcaption>PHPTarpits · 模式级评估 · 越高越好</figcaption></figure><aside><h3>找出基线遗漏的真实漏洞</h3><p>在 <strong>19 个真实应用</strong>中发现 <strong>54 个此前未知、且对比工具未检出的漏洞</strong>。</p><p>这些漏洞均经过人工可利用性验证，表明分析能力的提升能够转化为真实应用中的额外安全发现。</p><div class="evidence-links"><a href="https://www.yinzhicao.org/COBRA/cobra.pdf#page=9" target="_blank" rel="noopener">论文与数据口径 ↗</a><a href="index-zh.html#cobra">代码与项目 →</a></div></aside></div><p class="footnote">评估范围：PHPTarpits 漏洞模式基准 · 数据来源：CoBrA，表 4</p></section>
+<section id="fast-results" class="comparison-slide" data-chapter="results"><p class="eyebrow">已有基础 / 对比证据</p><h2>FAST：在发现更多漏洞的同时，减少误报</h2><div class="evidence-layout"><figure><div class="project-heading"><span class="project-monogram" aria-hidden="true">F</span><div><h3>FAST</h3><span>IEEE S&amp;P 2023</span></div></div><img class="comparison-chart" src="assets/charts/fast-comparison.svg" alt="Precision：10K npm 包上的报告；Recall：已知漏洞基准"><figcaption>Precision：10K npm 包上的报告；Recall：已知漏洞基准</figcaption></figure><aside><h3>从告警走向可验证的利用</h3><p><strong>242 个基线遗漏的新漏洞：</strong>命令注入、代码执行、路径遍历。</p><p>其中 <strong>182 个由 FAST 自动生成利用</strong>；论文通过人工确认漏洞。</p><div class="evidence-links"><a href="https://www.yinzhicao.org/FAST/ODGen-FAST.pdf#page=10" target="_blank" rel="noopener">论文与数据口径 ↗</a><a href="index-zh.html#fast">代码与项目 →</a></div></aside></div><p class="footnote">由表 3 报告率换算。两项指标来自不同数据集，不计算联合 F1。FAST-exp 的自动利用验证提高 precision，但降低 recall。</p></section>
+<section id="cobra-context" class="context-slide" data-chapter="results">
+<p class="eyebrow"><img class="deck-icon" src="assets/icons/diagram-3.svg" width="22" height="22" alt="" aria-hidden="true">主线研究 / CoBrA / 问题</p><h2>请求数据究竟传给了哪个函数？</h2>
+<p class="lead">请求决定调用哪个函数，用户输入可能经由该函数进入 SQL 查询。函数名在运行时拼接，使这条路径难以直接确定。</p>
+<div class="context-layout"><div class="code-example"><p class="venue">简化后的分发逻辑</p><pre><code>$target = $action . "_controller";
+$target($engine, $data);</code></pre><p><code>$action</code> 决定调用目标；<code>$data</code> 是待追踪的请求数据。</p></div><div class="context-routes"><div><span>Feed 调用上下文</span><strong>feed_controller</strong><p>存在通向 SQL 操作的候选路径。</p></div><div><span>Admin 调用上下文</span><strong>admin_controller</strong><p>在这个简化示例中，不通向所展示的 SQL 操作。</p></div></div></div>
+<p class="bridge">下一页：先保留未知依赖，再形成候选调用路径，最后检查分支与输入传播。</p>
+<p class="footnote">改编自 CoBrA 的 Emoncms 案例。没有这一条路径，并不代表整个应用没有漏洞。</p>
+</section>
+<section id="cobra-method" class="method-slide" data-chapter="results">
+<p class="eyebrow"><img class="deck-icon" src="assets/icons/diagram-3.svg" width="22" height="22" alt="" aria-hidden="true">主线研究 / CoBrA / 方法</p><h2>CoBrA 如何追踪这次请求</h2>
+<iframe src="method-demo-zh.html" title="CoBrA three-phase interactive method example" loading="eager"></iframe>
+<p class="footnote">三阶段：未知依赖 → 候选路径 → 数据流证据。预设教学示例。 <a href="index-zh.html#cobra-demo-details" target="_blank" rel="noopener">查看完整示例 ↗</a></p>
+</section>
+<section class="contrast-slide" id="cobra-takeaway" data-chapter="results"><p class="eyebrow"><img class="deck-icon" src="assets/icons/diagram-3.svg" width="22" height="22" alt="" aria-hidden="true">主线研究 / CoBrA / 回到研究问题</p><h2>恢复传播路径之后，还需要理解业务规则</h2><div class="result-columns"><article><p class="venue">已经能够回答</p><h3>输入能否到达敏感操作？</h3><p>CoBrA 将动态调用与分支上下文纳入分析，揭示原本难以追踪的危险路径。</p><p class="validation">研究发现：19 个 PHP 应用中的 54 个此前未知漏洞。</p></article><article><p class="venue">由此走向下一个问题</p><h3>业务结果本身是否违规？</h3><p>输入格式正确、操作执行成功，并不代表最终业务状态符合应用规则。</p><p class="validation">新的分析目标：理解业务状态之间必须成立的关系。</p></article></div><p class="bridge">下一部分：从追踪输入传播，走向检验应用是否执行了业务约束。</p></section>
+<section id="business-rules" data-chapter="business-rules">
+<p class="eyebrow project-eyebrow"><img class="project-icon" src="assets/beluga-icon.png" width="42" height="42" alt="BELUGA">BELUGA · 主线研究 / 业务逻辑 / 研究动机</p><h2>合法输入也可能产生违规结果</h2>
+<p class="lead">金额格式正确、支付操作成功，订单却可能在收款不足时被标记为已支付。</p>
+<div class="checkout"><div><span>订单总额</span><strong>$100</strong></div><span class="arrow">→</span><div><span>实际收款</span><strong>$1</strong></div><span class="arrow">→</span><div class="violation"><span>订单状态</span><strong>已支付</strong></div></div>
+<p class="rule">业务规则：订单标记为已支付前，实收金额必须覆盖应付金额。</p>
+<p class="bridge">漏洞在于金额与订单状态之间缺少约束；仅检查输入格式无法判断这一错误。</p><p class="footnote">此处为说明性示例，并非某个具体应用的漏洞报告。</p>
+</section>
+<section id="logic-vulnerabilities" data-chapter="business-rules">
+<p class="eyebrow project-eyebrow"><img class="project-icon" src="assets/beluga-icon.png" width="42" height="42" alt="BELUGA">BELUGA · 主线研究 / 业务逻辑 / 当前证据</p><h2>检验应用是否遵守业务规则</h2>
+<div class="split"><div><p class="lead">同一条业务规则，在不同应用中对应不同的代码。</p><div class="role-pair"><article><span>语义理解</span><h3>智能体建立对应</h3><p>将“实收金额”等业务概念对应到代码中的值。</p></article><article><span>证据检验</span><h3>运行时检查验证</h3><p>检验对应关系，再通过执行测试检查规则是否被违反。</p></article></div></div><aside><p class="result"><b>47</b></p><h3>个此前未知的<br>逻辑漏洞</h3><p>发现于 PHP 电商应用。</p><p class="muted">当前边界：相关业务规则需要预先给定。</p></aside></div>
+<p class="bridge">接下来：Kestrel 的初步研究成果。</p>
+</section>
+<section id="next-question" data-chapter="next-question">
+<p class="eyebrow project-eyebrow"><img class="project-icon" src="assets/kestrel-icon.png" width="42" height="42" alt="Kestrel">Kestrel · Targeting IEEE S&amp;P 2027</p><h2>Kestrel：初步研究成果</h2>
+<div class="impact-counts"><div><strong>2</strong><h3>大型开源项目</h3><p>已披露漏洞</p></div><div><strong>1</strong><h3>商业网站</h3><p>发现安全漏洞</p></div></div>
+<p class="bridge">研究进行中 · Targeting IEEE S&amp;P 2027</p>
+</section>
+
+<section id="takeaways" data-chapter="takeaways">
+<p class="eyebrow"><img class="deck-icon" src="assets/icons/file-earmark-text.svg" width="22" height="22" alt="" aria-hidden="true">研究总结 / 发现与证据</p><h2>已有发现，以及证据覆盖的范围</h2>
+<table class="evidence-table"><thead><tr><th>研究</th><th>发现的漏洞</th><th>证据与披露状态</th><th>影响范围</th></tr></thead><tbody>
+<tr><th>CoBrA<small class="work-venue">ICSE 2026</small></th><td><strong>54</strong> 个此前未知的漏洞</td><td>论文报告的发现<br>9 个已分配的 CVE 编号</td><td>19 个 PHP Web 应用<br>不安全输入传播至敏感操作</td></tr>
+<tr><th>FAST<small class="work-venue">IEEE S&amp;P 2023</small></th><td><strong>242</strong> 个此前未知的漏洞</td><td>论文报告的发现<br>21 个已分配的 CVE 编号</td><td>Node.js / npm 软件包<br>污点型漏洞</td></tr>
+<tr><th>BELUGA<small class="work-venue">ICSE 2027 · In progress</small></th><td><strong>47</strong> 个此前未知的逻辑漏洞</td><td>运行时业务状态检查<br>论文进行中</td><td>PHP 电商应用<br>违反应用应遵守的业务规则</td></tr>
+<tr><th>Kestrel<small class="work-venue">Targeting IEEE S&amp;P 2027</small></th><td>已发现安全漏洞</td><td>开源项目漏洞已披露<br>研究进行中</td><td><strong>2</strong> 个大型开源项目<br><strong>1</strong> 个商业网站</td></tr>
+</tbody></table>
+
+<p class="footnote">数字来自对应研究记录。CVE 分配不等于漏洞已修复；这里未统计受影响的部署数量或下游使用范围。</p>
+</section>
+<section id="discussion" data-chapter="takeaways">
+<p class="eyebrow"><img class="deck-icon" src="assets/icons/file-earmark-text.svg" width="22" height="22" alt="" aria-hidden="true">研究总结 / 讨论</p><h2>从程序行为，到业务意图</h2>
+<div class="review-row"><span>已有基础</span><div><h3>追踪路径：发现复杂程序中的危险输入传播</h3><p>CoBrA 与 FAST 在 PHP 应用和 npm 软件包中发现了此前未知的漏洞。</p></div></div>
+<div class="review-row"><span>当前推进</span><div><h3>检验规则：判断应用是否接受违规业务结果</h3><p>结合智能体辅助与运行时检查，研究应用是否真正执行了业务规则。</p></div></div>
+<div class="review-row"><span>正在探索</span><div><h3>Kestrel：已有初步披露成果</h3><p>成果涉及 2 个大型开源项目与 1 个商业网站；开源项目漏洞已披露。</p></div></div>
+<p class="discussion-prompt">希望讨论：哪些规则值得优先发现？什么证据足以证明违规具有安全影响？</p>
+<p class="closing">Yichao Xu · <a href="mailto:yxu166@jhu.edu">yxu166@jhu.edu</a> · <a href="index-zh.html">个人研究主页 →</a></p>
+</section>
+<section class="contrast-slide" id="agentic-security" data-chapter="agentic-security">
+<p class="eyebrow"><img class="deck-icon" src="assets/icons/robot.svg" width="22" height="22" alt="" aria-hidden="true">额外未来兴趣 / 智能体系统安全</p><h2>上下文变化与工具调用中，约束是否仍然成立？</h2>
+<div class="result-columns"><article><p class="venue">已有证据 · 3R-Bench 预印本</p><h3>上下文改变响应</h3><p>3R-Bench 发现：面对相同的网络安全请求，先前对话会改变模型提供的协助。</p><a href="index-zh.html#context">研究与论文详情 →</a></article><article><p class="venue">正在探索</p><h3>上下文是否也影响操作？</h3><p>在智能体的工具调用与上下文变化中，任务和授权约束如何持续成立？</p><p class="muted">响应层面的发现提出了这一问题，尚不能证明工具调用中存在漏洞。</p></article></div>
+<p class="bridge">这是一条独立的未来研究兴趣：以智能体系统本身为研究对象，探索行动与授权边界。</p>
+</section>
+</div></div>
+<script src="vendor/reveal-5.2.1.js"></script>
+<script>Reveal.initialize({hash:true,width:1280,height:720,margin:0.06,center:false,transition:'none',transitionSpeed:'fast',controls:true,progress:true,slideNumber:'c/t',showSlideNumber:'all',pdfSeparateFragments:false,pdfMaxPagesPerSlide:1});</script>
+<script>const languageLink=document.getElementById("language-link");function updateLanguageLink(){languageLink.hash=location.hash;}addEventListener("hashchange",updateLanguageLink);updateLanguageLink();</script>
+<script src="slides-navigation.js"></script>
+</body></html>
