@@ -99,7 +99,7 @@
     if (phase === 0) return phases[0].example;
     if (phase === 2 && context === 'admin') return translate('The admin call has no candidate path to this SQL sink, so there is no such path to check in Phase III.');
     if (phase === 2) return translate('get_engine(0) selects MySqlEngine. The OtherSqlEngine candidate is excluded; on the remaining path, request data enters the SQL string and reaches query.');
-    if (context === 'feed') return translate('"feed" resolves the dynamic target to feed_controller. At this stage, both engine paths are candidates; Phase III will check which branch applies and whether input reaches the SQL sink.');
+    if (context === 'feed') return translate('"feed" resolves to feed_controller. Both engine paths remain candidates; Phase III checks the branch and the input-to-SQL flow.');
     return translate('"admin" resolves the target to admin_controller. Keeping this context distinct avoids adding the feed call’s SQL paths to the admin call.');
   }
 

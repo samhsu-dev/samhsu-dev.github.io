@@ -47,3 +47,13 @@
 
 .demo-toolbar-label { display:flex; align-items:center; gap:10px; }
 .demo-logo { width:40px; height:40px; object-fit:contain; flex:none; }
+.graph-legend { display:flex; flex-wrap:wrap; gap:6px 12px; padding-top:8px; color:#46576a; font-size:11px; line-height:1.4; }
+.graph-legend > span { display:inline-flex; align-items:center; gap:5px; }
+.graph-symbol { display:inline-block; width:18px; height:12px; border:1px solid #62768b; background:#f5f7fa; }
+.graph-symbol.value { border-radius:50%; }
+.graph-symbol.function { border-radius:3px; }
+.graph-symbol.operation { width:11px; height:11px; transform:rotate(45deg); margin:0 3px; }
+.graph-symbol.sink { clip-path:polygon(20% 0,80% 0,100% 50%,80% 100%,20% 100%,0 50%); background:#62768b; }
+.graph-relation { flex-basis:100%; margin:0; font-size:11px; }
+.graph-empty { position:absolute; inset:0; display:grid; place-items:center; margin:0; padding:25px; font-size:17px; text-align:center; color:#46576a; }
+.graph-empty[hidden] { display:none; }

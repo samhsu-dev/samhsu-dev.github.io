@@ -1,81 +1,112 @@
 window.createCobraGraph = function createCobraGraph(container) {
   const translate = window.translateSiteText;
+  const presentation = container.dataset.presentation === 'true';
+  const types = {
+    value: { shape: 'ellipse', label: 'Data value' },
+    operation: { shape: 'diamond', label: 'Operation' },
+    function: { shape: 'round-rectangle', label: 'Function' },
+    sink: { shape: 'hexagon', label: 'Sensitive operation' }
+  };
   function elements(model) {
-    const nodes = model.nodes.map(([id, label, x, y, classes = '']) => ({ data: { id, label }, position: { x, y }, classes }));
-    const edges = model.edges.map(([source, target, classes = '']) => ({ data: { id: `${source}-${target}`, source, target }, classes }));
+    const nodes = model.nodes.map(([id, label, type, x, y, state = '']) => ({
+      data: { id, label, type }, position: { x, y }, classes: state
+    }));
+    const edges = model.edges.map(([source, target, state = '']) => ({
+      data: { id: `${source}-${target}`, source, target }, classes: state
+    }));
     return [...nodes, ...edges];
   }
-
   function dependencies() {
-    return elements({ nodes: [
-      ['action', translate('$action: unknown'), 95, 28, 'unresolved'],
-      ['suffix', '"_controller"', 300, 28],
-      ['concat', translate('String concatenation'), 200, 112],
-      ['stretch', translate('Unresolved result'), 200, 202, 'unresolved'],
-      ['call', '$target($engine, $data)', 200, 286]
-    ], edges: [['action', 'concat'], ['suffix', 'concat'], ['concat', 'stretch'], ['stretch', 'call', 'unresolved']] });
+    return { relation: 'Arrows: value dependencies', nodes: [
+      ['action-value', '$action', 'value', 100, 25, 'unresolved'],
+      ['suffix-value', '"_controller"', 'value', 320, 25],
+      ['concat-operation', translate('Concatenate'), 'operation', 210, 110],
+      ['target-value', '$target', 'value', 210, 195, 'unresolved'],
+      ['dynamic-call', translate('Dynamic call'), 'operation', 210, 280]
+    ], edges: [['action-value', 'concat-operation'], ['suffix-value', 'concat-operation'],
+      ['concat-operation', 'target-value'], ['target-value', 'dynamic-call']] };
   }
-
   function callPaths(context) {
-    if (context === 'admin') return elements({ nodes: [
-      ['entry', 'controller("admin", 0, …)', 220, 38, 'on-path'],
-      ['admin', 'admin_controller', 220, 132, 'on-path'],
-      ['none', translate('No candidate path\nto the shown SQL sink'), 220, 250, 'message']
-    ], edges: [['entry', 'admin', 'on-path']] });
-    return elements({ nodes: [
-      ['entry', 'controller("feed", 0, …)', 220, 24, 'on-path'],
-      ['feed', 'feed_controller', 220, 106, 'on-path'],
-      ['mysql', 'MySqlEngine::\ninsert_feed', 115, 198, 'on-path'],
-      ['other', 'OtherSqlEngine::\ninsert_feed', 325, 198, 'on-path'],
-      ['sql', translate('SQL sink'), 115, 292, 'on-path'],
-      ['candidate', translate('Other sink candidate\n(body omitted)'), 325, 292, 'on-path']
-    ], edges: [['entry', 'feed', 'on-path'], ['feed', 'mysql', 'on-path'], ['feed', 'other', 'on-path'], ['mysql', 'sql', 'on-path'], ['other', 'candidate', 'on-path']] });
+    if (context === 'admin') return { relation: 'Arrows: function calls', nodes: [
+      ['controller-function', 'controller', 'function', 210, 60],
+      ['admin-function', 'admin_controller', 'function', 210, 160]
+    ], edges: [['controller-function', 'admin-function']] };
+    return { relation: 'Arrows: candidate calls', nodes: [
+      ['controller-function', 'controller', 'function', 210, 20],
+      ['feed-function', 'feed_controller', 'function', 210, 105],
+      ['mysql-function', 'MySqlEngine::\ninsert_feed', 'function', 90, 190],
+      ['other-function', 'OtherSqlEngine::\ninsert_feed', 'function', 330, 190],
+      ['query-sink', '$db->query(…)', 'sink', 90, 280],
+      ['other-sink', translate('Other sink\n(body omitted)'), 'sink', 330, 280]
+    ], edges: [['controller-function', 'feed-function'], ['feed-function', 'mysql-function'],
+      ['feed-function', 'other-function'], ['mysql-function', 'query-sink'], ['other-function', 'other-sink']] };
   }
-
   function dataFlow(context) {
-    if (context === 'admin') return elements({ nodes: [['none', translate('No candidate path\nto this SQL sink'), 220, 160, 'message']], edges: [] });
-    return elements({ nodes: [
-      ['input', '$_GET["data"]', 220, 24, 'tainted'],
-      ['feed', 'feed_controller: $data', 220, 94, 'tainted'],
-      ['mysql', 'MySqlEngine: $value', 115, 168, 'tainted'],
-      ['other', translate('OtherSqlEngine\nexcluded: engine_id = 0'), 325, 168, 'excluded'],
-      ['string', translate('SQL string'), 115, 240, 'tainted'],
-      ['sink', 'query(…)', 115, 312, 'tainted']
-    ], edges: [['input', 'feed', 'tainted'], ['feed', 'mysql', 'tainted'], ['feed', 'other', 'excluded'], ['mysql', 'string', 'tainted'], ['string', 'sink', 'tainted']] });
+    if (context === 'admin') return { relation: 'Arrows: data flow', nodes: [], edges: [],
+      message: 'No candidate path to the shown SQL operation in this context.' };
+    return { relation: 'Arrows: data flow', nodes: [
+      ['request-value', '$_GET["data"]', 'value', 210, 20, 'tainted'],
+      ['feed-data-value', '$data\n(feed_controller)', 'value', 210, 88, 'tainted'],
+      ['mysql-argument-value', '$value\n(insert_feed)', 'value', 210, 156, 'tainted'],
+      ['sql-value', '$sql', 'value', 210, 224, 'tainted'],
+      ['query-sink', '$db->query(…)', 'sink', 210, 292, 'tainted']
+    ], edges: [['request-value', 'feed-data-value', 'tainted'], ['feed-data-value', 'mysql-argument-value', 'tainted'],
+      ['mysql-argument-value', 'sql-value', 'tainted'], ['sql-value', 'query-sink', 'tainted']] };
   }
-
+  const typeStyles = Object.entries(types).map(([type, definition]) => ({
+    selector: `node[type="${type}"]`, style: { shape: definition.shape }
+  }));
   const graph = cytoscape({
     container, elements: [], layout: { name: 'preset' }, autoungrabify: true,
     autounselectify: true, boxSelectionEnabled: false, userZoomingEnabled: false, userPanningEnabled: false,
     style: [
-      { selector: 'node', style: { label: 'data(label)', shape: 'round-rectangle', width: 174, height: 42, 'background-color': '#f3f6f9', 'border-width': 1, 'border-color': '#b7c2cf', color: '#263d54', 'font-size': 12, 'font-family': 'system-ui, sans-serif', 'text-valign': 'center', 'text-halign': 'center', 'text-wrap': 'wrap' } },
-      { selector: 'edge', style: { width: 1.5, 'curve-style': 'bezier', 'target-arrow-shape': 'triangle', 'line-color': '#8c9dad', 'target-arrow-color': '#8c9dad' } },
-      { selector: 'node.on-path', style: { 'background-color': '#e8eff9', 'border-color': '#002d72', 'border-width': 2 } },
-      { selector: 'edge.on-path', style: { 'line-color': '#002d72', 'target-arrow-color': '#002d72', width: 2.5 } },
-      { selector: '.inactive', style: { opacity: 0.22 } },
-      { selector: 'node.unresolved', style: { 'border-style': 'dashed', 'border-color': '#8a6a2f' } },
-      { selector: 'edge.unresolved', style: { 'line-style': 'dashed' } },
-      { selector: 'node.tainted', style: { 'background-color': '#fbefef', 'border-color': '#a6192e', 'border-width': 1.5 } },
-      { selector: 'edge.tainted', style: { 'line-color': '#a6192e', 'target-arrow-color': '#a6192e', width: 2 } },
-      { selector: 'node.excluded', style: { opacity: 0.45, 'border-style': 'dashed' } },
-      { selector: 'edge.excluded', style: { opacity: 0.3, 'line-style': 'dashed', 'target-arrow-shape': 'none' } },
-      { selector: 'node.message', style: { width: 245, height: 72, 'background-color': '#f3f6f9', 'font-size': 14 } }
+      { selector: 'node', style: { label: 'data(label)', width: 190, height: 50,
+        'background-color': '#f5f7fa', 'border-width': 1.5, 'border-color': '#8796a7', color: '#263d54',
+        'font-size': presentation ? 18 : 15, 'font-family': 'system-ui, sans-serif',
+        'text-valign': 'center', 'text-halign': 'center', 'text-wrap': 'wrap' } },
+      ...typeStyles,
+      { selector: 'node[type="operation"]', style: { width: 196, height: 66 } },
+      { selector: 'edge', style: { width: 1.8, 'curve-style': 'bezier', 'target-arrow-shape': 'triangle',
+        'line-color': '#667c93', 'target-arrow-color': '#667c93' } },
+      { selector: 'node.unresolved', style: { 'border-style': 'dashed', 'border-color': '#89631e', 'background-color': '#fcf8ed' } },
+      { selector: 'node.tainted', style: { 'background-color': '#fbefef', 'border-color': '#a6192e' } },
+      { selector: 'edge.tainted', style: { 'line-color': '#a6192e', 'target-arrow-color': '#a6192e', width: 2 } }
     ]
   });
-
+  const legend = document.createElement('div');
+  legend.className = 'graph-legend';
+  function legendItem(type) {
+    const item = document.createElement('span');
+    const symbol = document.createElement('i');
+    symbol.className = `graph-symbol ${type}`;
+    symbol.setAttribute('aria-hidden', 'true');
+    item.append(symbol, translate(types[type].label));
+    return item;
+  }
+  legend.append(...Object.keys(types).map(legendItem));
+  const relation = document.createElement('p');
+  relation.className = 'graph-relation';
+  legend.append(relation);
+  container.after(legend);
+  const message = document.createElement('p');
+  message.className = 'graph-empty';
+  message.setAttribute('role', 'status');
+  container.append(message);
   function fit() {
     if (!graph.elements().length || !container.clientWidth) return;
     graph.resize();
-    graph.fit(undefined, 18);
+    graph.fit(undefined, 10);
   }
-
   function showPhase(context, phase) {
     const builders = [dependencies, callPaths, dataFlow];
+    const model = builders[phase](context);
     graph.elements().remove();
-    graph.add(builders[phase](context));
+    graph.add(elements(model));
+    message.textContent = model.message ? translate(model.message) : '';
+    message.hidden = !model.message;
+    relation.textContent = `${translate(model.relation)} · ${translate('Dashed: unresolved value; red: tainted flow')}`;
     fit();
   }
-
   const resizeObserver = new ResizeObserver(fit);
   resizeObserver.observe(container);
   return { showPhase, fit };
