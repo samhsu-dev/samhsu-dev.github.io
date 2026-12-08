@@ -52,6 +52,7 @@
   "Show less": "收起",
   "3 more papers": "另有 3 篇论文",
   "Fourth author": "第四作者",
+  "China Computer Federation (CCF) Class A venue": "中国计算机学会（CCF）推荐 A 类会议",
   "Accepted, to appear": "已录用，待发表",
   "RVCP is a multipath transport protocol for deadline-sensitive V2X cooperative perception. It coordinates hybrid LDPC–RLNC forward error correction, path scheduling and congestion control through shared per-path channel estimates, raising the share of messages delivered before their deadline.": "RVCP 是面向时延敏感 V2X 协同感知的多路径传输协议。它基于共享的逐路径信道估计，协同 LDPC–RLNC 混合前向纠错、路径调度与拥塞控制，提高在截止时间内送达的消息比例。",
   "IEEE INFOCOM 2027 (fourth author; accepted).": "IEEE INFOCOM 2027（第四作者，已录用）。",
