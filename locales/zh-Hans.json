@@ -237,5 +237,12 @@
   "Arrows: data flow": "箭头：数据流",
   "Dashed: unresolved value; red: tainted flow": "虚线：值未解析；红色：污点传播",
   "No candidate path to the shown SQL operation in this context.": "在此上下文中，没有通向所展示 SQL 操作的候选路径。",
-  "\"feed\" resolves to feed_controller. Both engine paths remain candidates; Phase III checks the branch and the input-to-SQL flow.": "\"feed\" 确定了调用目标 feed_controller。两个引擎分支仍是候选路径；阶段三检查实际分支和输入到 SQL 的传播。"
+  "\"feed\" resolves to feed_controller. Both engine paths remain candidates; Phase III checks the branch and the input-to-SQL flow.": "\"feed\" 确定了调用目标 feed_controller。两个引擎分支仍是候选路径；阶段三检查实际分支和输入到 SQL 的传播。",
+  "— PhD, Computer Science": "— 计算机科学博士",
+  "arXiv 2026 (second author; preprint).": "arXiv 2026（第二作者，预印本）。",
+  "arXiv 2026 (third author; preprint).": "arXiv 2026（第三作者，预印本）。",
+  "Agent-assisted discovery of e-commerce logic vulnerabilities": "智能体辅助电商逻辑漏洞检测",
+  "Mar 2025–Present": "2025.03—至今",
+  "First author · Paper in progress · Johns Hopkins University SecLab": "第一作者 · 论文进行中 · 约翰斯·霍普金斯大学 SecLab",
+  "Built a fuzzer for business-logic vulnerabilities in PHP e-commerce applications; the work found 47 previously unknown vulnerabilities.": "开发面向 PHP 电商应用的业务逻辑漏洞检测工具，发现 47 个此前未知的漏洞。"
 }

@@ -22,7 +22,7 @@ ul{padding-left:12pt;list-style-type:disc;margin-top:2pt}li+li{margin-top:1pt}
 .publication{margin-top:3pt;break-inside:avoid}.publication:first-of-type{margin-top:0}
 .skill-row+.skill-row{margin-top:1pt}.software-row+.software-row{margin-top:3pt}
 @page{size:letter;margin:0.6in}
-@media print{body{background:white}.cv-nav{display:none}.resume{max-width:none;margin:0;padding:0;box-shadow:none}a{text-decoration:none}section{break-inside:auto}}
+@media print{body{background:white;font-size:9.5pt;line-height:11.5pt}.cv-nav{display:none}.resume{max-width:none;margin:0;padding:0;box-shadow:none}a{text-decoration:none}section{break-inside:auto}h2{margin:5pt 0 2pt}h3{font-size:9.5pt;line-height:11.5pt}.entry{margin-top:2pt}.publication{margin-top:2pt}body:lang(zh-Hans){line-height:12pt}:lang(zh-Hans) h2{line-height:14pt}}
 @media screen and (max-width:700px){.resume{margin:14px 12px 20px;padding:22px}.entry-row{display:block}.date{margin-top:1pt}.contact .separator{padding:0 3pt}}
 
 @font-face{font-family:"Resume CJK";src:url("assets/fonts/noto-serif-sc/resume-cjk.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
