@@ -80,6 +80,14 @@
 - Paper: https://arxiv.org/abs/2609.00578
 - PDF: https://arxiv.org/pdf/2609.00578
 
+### RVCP
+
+- Research direction: Networking: real-time V2X transport.
+- Title: RVCP: Real-Time Vehicular Communication Protocol for V2X Networks.
+- Venue: IEEE INFOCOM 2027, Honolulu, Hawaii, USA, May 24–27, 2027; status: accepted, to appear.
+- Contribution: co-author, fourth in the author list.
+- Study: multipath transport protocol for deadline-sensitive V2X cooperative perception; hybrid LDPC–RLNC forward error correction, path scheduling, and congestion control coordinate through shared per-path channel estimates.
+
 ### Earlier publication
 
 - Title: A Denial of Services Attack for IOT System.
