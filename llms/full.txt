@@ -62,10 +62,11 @@
 
 - Research direction: Agent-enhanced security tools: evaluating vulnerability-discovery agents.
 - Title: Discovery or Memorization? A Faithful Benchmark for Real-World Business-Logic Vulnerability Discovery.
-- Status: arXiv preprint, 2026.
+- Status: arXiv preprint, 2026; under review at ICLR 2027.
 - Authors: Rui Yang, Yichao Xu, Zhuohao Zhang, Jiahao Ji, Chaowei Xiao, Yinzhi Cao, Ziyang Li.
 - Contribution: co-author, second in the author list.
-- Study: evaluates discovery versus memorization using anonymized business-logic vulnerability tasks, sandboxed execution, and expert-specified success checks.
+- Study: benchmark of 132 real-world business-logic vulnerabilities across nine languages; evaluates discovery versus memorization using anonymized tasks, sandboxed execution, and expert-specified success checks.
+- Findings: the best of six evaluated agents succeeds in 23.11% of attempts; on 20 matched vulnerabilities, restoring software identity raises discovery from 21.25% to 40.83%.
 - Paper: https://arxiv.org/abs/2610.17542
 - PDF: https://arxiv.org/pdf/2610.17542
 
