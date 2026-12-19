@@ -19,6 +19,7 @@
   "Code": "代码",
   "First author": "第一作者",
   "Second author": "第二作者",
+  "Research Directions": "研究方向",
   "I am a Computer Science PhD candidate at Johns Hopkins University, advised by": "我是约翰斯·霍普金斯大学计算机科学博士候选人，导师是",
   ". I build program-analysis tools that find and exploit security vulnerabilities in web applications, from unsafe data flows in PHP and JavaScript to business-logic flaws in e-commerce sites. My first-author papers appear at ICSE 2026 and ICSE 2027.": "。我开发程序分析工具，用于发现并利用 Web 应用中的安全漏洞，涵盖 PHP 和 JavaScript 中的不安全数据流，以及电商网站中的业务逻辑缺陷。我的第一作者论文发表于 ICSE 2026 和 ICSE 2027。",
   "Third author": "第三作者",
