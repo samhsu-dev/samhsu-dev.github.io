@@ -33,8 +33,7 @@ h3 { font:600 var(--title-size)/1.5 var(--sans); color:#263d54; }
 .research-progress li + li { margin-top:5px; }
 .research-progress strong { color:#263d54; font-weight:600; }
 .research-links { display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:9px; color:var(--muted); font-size:13px; }
-.position { font-size:14px; line-height:1.55; color:var(--muted); margin-top:9px; }
-.position-detail { font-size:12px; }
+.position { max-width:620px; font-size:14px; line-height:1.6; color:var(--muted); margin-top:9px; text-wrap:pretty; }
 .contacts { grid-column:2; display:flex; flex-wrap:wrap; gap:8px 17px; font-size:13px; margin-top:13px; }
 .contacts a { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
 .scholar-counts { font-size:12px; color:var(--muted); font-weight:400; }
