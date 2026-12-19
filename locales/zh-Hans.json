@@ -55,6 +55,8 @@
   "China Computer Federation (CCF) Class A venue": "中国计算机学会（CCF）推荐 A 类会议",
   "CORE A* venue (ICORE2026)": "CORE 评级 A* 类会议（ICORE2026）",
   "Accepted, to appear": "已录用，待发表",
+  "E-commerce logic vulnerabilities, such as buying a negative quantity of an item, cause direct financial loss. I designed and built BELUGA to extract the invariants these vulnerabilities violate, such as the amount paid equaling the cart total, instrument the application and fuzz it for violations, so each finding comes with a validated exploit. On the 100 most-starred PHP e-commerce applications on GitHub, it found 62 true-positive vulnerabilities, four of which received CVE identifiers, and used 5.6× fewer tokens than an LLM agent given the same invariants.": "电商逻辑漏洞（例如以负数数量购买商品）会直接造成经济损失。我设计并实现了 BELUGA：它提取这类漏洞所违反的不变量（例如实付金额应等于购物车总额），对应用进行插桩，再通过模糊测试寻找违反不变量的执行，因此每个发现都附带经过验证的利用。在 GitHub 上星标最多的 100 个 PHP 电商应用中，BELUGA 发现了 62 个真实漏洞，其中 4 个获得了 CVE 编号；与使用相同不变量的 LLM 智能体相比，它消耗的 token 少 5.6 倍。",
+  "ICSE 2027 (first author; accepted).": "ICSE 2027（第一作者，已录用）。",
   "RVCP is a multipath transport protocol for deadline-sensitive V2X cooperative perception. It coordinates hybrid LDPC–RLNC forward error correction, path scheduling and congestion control through shared per-path channel estimates, raising the share of messages delivered before their deadline.": "RVCP 是面向时延敏感 V2X 协同感知的多路径传输协议。它基于共享的逐路径信道估计，协同 LDPC–RLNC 混合前向纠错、路径调度与拥塞控制，提高在截止时间内送达的消息比例。",
   "IEEE INFOCOM 2027 (fourth author; accepted).": "IEEE INFOCOM 2027（第四作者，已录用）。",
   "Preprint 2026": "预印本 2026",
@@ -247,8 +249,8 @@
   "— PhD, Computer Science": "— 计算机科学博士",
   "ICLR 2027 (second author; accepted).": "ICLR 2027（第二作者，已录用）。",
   "arXiv 2026 (third author; preprint).": "arXiv 2026（第三作者，预印本）。",
-  "Agent-assisted discovery of e-commerce logic vulnerabilities": "智能体辅助电商逻辑漏洞检测",
+  "Agent-assisted discovery of e-commerce logic vulnerabilities (BELUGA)": "智能体辅助电商逻辑漏洞检测（BELUGA）",
   "Mar 2025–Present": "2025.03—至今",
-  "First author · Paper in progress · Johns Hopkins University SecLab": "第一作者 · 论文进行中 · 约翰斯·霍普金斯大学 SecLab",
+  "First author, ICSE 2027 · Johns Hopkins University SecLab": "第一作者，ICSE 2027 · 约翰斯·霍普金斯大学 SecLab",
   "Built a fuzzer for business-logic vulnerabilities in PHP e-commerce applications; the work found 47 previously unknown vulnerabilities.": "开发面向 PHP 电商应用的业务逻辑漏洞检测工具，发现 47 个此前未知的漏洞。"
 }

@@ -19,7 +19,7 @@
 
 - Primary research direction: program analysis and agent-enhanced security tools for vulnerability discovery and validation.
 - Earlier work: static analysis of dynamic PHP behavior and unsafe data flows in CoBrA; scalable JavaScript analysis in FAST.
-- Current work: agent-assisted analysis and fuzzing for business-rule violations, with runtime evidence checking findings; found 47 previously unknown logic vulnerabilities in PHP e-commerce applications; paper in progress.
+- Current work: agent-assisted analysis and fuzzing for business-rule violations, with runtime evidence checking findings; found 47 previously unknown logic vulnerabilities in PHP e-commerce applications; the paper, BELUGA, is accepted at ICSE 2027.
 - Open problem for agents for security: current analysis checks predefined business rules; when relevant rules are not given, identify candidate rules and test whether their violation has security consequences.
 - Additional research direction: security of agentic systems; existing context-sensitivity results concern model responses, motivating research into whether this sensitivity affects tool actions, task and authorization constraints, and logic vulnerabilities across execution.
 - Related studies: AnonVul concerns faithful evaluation of vulnerability-discovery agents; 3R-Bench concerns effects of conversational context on LLM cybersecurity assistance.
@@ -28,6 +28,18 @@
 - Languages used across research and software contributions: Kotlin, Python, JavaScript, PHP, C++, Rust, Scala.
 
 ## Research contributions and publications
+
+### BELUGA
+
+- Research direction: Program analysis: e-commerce logic vulnerabilities.
+- Title: BELUGA: Detecting and Exploiting E-commerce Logic Vulnerabilities via Invariant Semantic-aware White-box Fuzzing.
+- Venue: ICSE 2027; status: accepted, to appear.
+- Authors: Yichao Xu, Rui Yang, Tianyu Zhang, Ziyang Li, Yinzhi Cao.
+- Contribution: first author and sole engineer; designed and built the fuzzer.
+- Method: extracts invariants that e-commerce logic vulnerabilities violate, such as the amount paid equaling the cart total; statically instruments the application and fuzzes it for invariant violations, so each finding has a validated exploit; uses LLMs in a lightweight role.
+- Results: 62 true-positive e-commerce logic vulnerabilities in the 100 most-starred PHP e-commerce applications on GitHub; 4 assigned CVE identifiers; 5.6x fewer tokens than STRIX-Control, an LLM-agent baseline given BELUGA's invariants.
+- Period: 2025-03–present.
+- Code: https://github.com/jhu-seclab-beluga
 
 ### CoBrA
 
