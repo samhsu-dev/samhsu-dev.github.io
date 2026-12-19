@@ -21,6 +21,7 @@
   "Code": "代码",
   "First author": "第一作者",
   "Second author": "第二作者",
+  "Third author": "第三作者",
   "PHP applications can choose which functions to call at runtime, making vulnerabilities difficult to detect statically. I designed and built CoBrA to resolve these calls using their calling context and track unsafe input flows. It found 54 previously unknown vulnerabilities in 19 web applications.": "PHP 应用可在运行时决定调用哪个函数，这给静态漏洞检测带来了困难。我设计并实现了 CoBrA，利用调用上下文解析动态调用并追踪不安全的输入传播，在 19 个 Web 应用中发现了 54 个此前未知的漏洞。",
   "How CoBrA works": "CoBrA 如何工作",
   "Resolve dynamic calls, then check the data flow": "解析动态调用，再核查数据流",
