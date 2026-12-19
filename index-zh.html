@@ -26,20 +26,22 @@
 <section id="research" aria-labelledby="research-title">
   <h2 id="research-title">研究</h2>
   <div class="research-direction">
-    <h3><img class="direction-icon" src="assets/icons/diagram-3.svg" width="16" height="16" alt="" aria-hidden="true">程序分析</h3>
+    <details class="direction-details"><summary class="direction-summary"><h3><img class="direction-icon" src="assets/icons/diagram-3.svg" width="16" height="16" alt="" aria-hidden="true">程序分析</h3></summary>
     <ul class="research-progress">
       <li><strong>此前：</strong> 改进了动态 PHP 与 JavaScript 中不安全数据流的分析：CoBrA 在 19 个 PHP 应用中发现 54 个此前未知的漏洞，FAST 在 npm 软件包中发现 242 个。</li>
       <li><strong>当前：</strong> 不安全的数据流只是问题的一部分，发现逻辑漏洞还需要理解应用应遵守的业务规则。结合程序分析与智能体辅助检验预设规则，已在 PHP 电商应用中发现 47 个此前未知的逻辑漏洞。</li>
       <li><strong>下一步：</strong> 当相关业务规则没有预先给定时，如何发现逻辑漏洞？下一步研究如何识别候选规则，并检验违规是否造成实际安全后果。</li>
     </ul>
+    </details>
     <p class="research-links"><a href="#beluga">BELUGA · ICSE 2027</a><a href="#cobra">CoBrA · ICSE 2026</a><a href="#fast">FAST · IEEE S&amp;P 2023</a><a href="#discovery">AnonVul · ICLR 2027</a></p>
   </div>
   <div class="research-direction">
-    <h3><img class="direction-icon" src="assets/icons/robot.svg" width="16" height="16" alt="" aria-hidden="true">智能体安全</h3>
+    <details class="direction-details"><summary class="direction-summary"><h3><img class="direction-icon" src="assets/icons/robot.svg" width="16" height="16" alt="" aria-hidden="true">智能体安全</h3></summary>
     <ul class="research-progress">
       <li><strong>相关工作：</strong> 发现相同安全请求会因先前对话而得到不同程度的协助。</li>
       <li><strong>正在探索：</strong> 这种上下文敏感性会如何影响智能体的实际操作？研究任务与授权约束如何在工具调用中持续成立，以及哪些失效会导致逻辑漏洞。</li>
     </ul>
+    </details>
     <p class="research-links"><a href="#context">3R-Bench · 预印本 2026</a></p>
   </div>
 </section>
