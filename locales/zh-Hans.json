@@ -50,7 +50,7 @@
   "FAST addresses the cost of analyzing dynamic JavaScript by constructing candidate call paths, then focusing analysis on statements relevant to a potential vulnerability. I implemented JavaScript abstract interpretation and led the evaluation, which found 242 previously unknown vulnerabilities in npm packages.": "FAST 先构建候选调用路径，再聚焦与潜在漏洞相关的语句，以降低动态 JavaScript 的分析成本。我实现了 JavaScript 抽象解释，并主导实验评估；该研究在 npm 软件包中发现了 242 个此前未知的漏洞。",
   "Show more": "展开更多",
   "Show less": "收起",
-  "3 more papers": "另有 3 篇论文",
+  "4 more papers": "另有 4 篇论文",
   "Fourth author": "第四作者",
   "China Computer Federation (CCF) Class A venue": "中国计算机学会（CCF）推荐 A 类会议",
   "CORE A* venue (ICORE2026)": "CORE 评级 A* 类会议（ICORE2026）",
