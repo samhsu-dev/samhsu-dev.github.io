@@ -102,11 +102,6 @@
 - Contribution: co-author, fourth in the author list.
 - Study: multipath transport protocol for deadline-sensitive V2X cooperative perception; hybrid LDPC–RLNC forward error correction, path scheduling, and congestion control coordinate through shared per-path channel estimates.
 
-### Earlier publication
-
-- Title: A Denial of Services Attack for IOT System.
-- Venue: Science and Wealth, 2018-06; ISSN 1671-2226.
-
 ## Software and open-source contributions
 
 ### Harvest Claude
