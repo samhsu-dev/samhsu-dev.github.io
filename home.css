@@ -19,7 +19,8 @@ h3 { font:600 var(--title-size)/1.5 var(--sans); color:#263d54; }
 .identity { padding:28px; background:#f5f7fa url('assets/identity-mark.png') right 40px center / 150px auto no-repeat; }
 .identity-person { display:grid; grid-template-columns:150px minmax(0,1fr); align-content:start; column-gap:28px; }
 .portrait { grid-row:1 / 3; align-self:stretch; display:block; width:150px; height:100%; min-height:150px; object-fit:cover; object-position:50% 35%; border-radius:6px; }
-.identity-copy { min-width:0; padding-right:190px; }
+.identity-copy,.contacts { padding-right:190px; }
+.identity-copy { min-width:0; }
 .research-direction { line-height:1.65; }
 .research-direction + .research-direction { margin-top:14px; }
 .research-direction h3 { display:flex; align-items:center; gap:6px; margin-bottom:6px; font-size:14px; }
@@ -103,7 +104,7 @@ main > section { padding-top:var(--section-gap); scroll-margin-top:var(--anchor-
 footer { display:flex; gap:22px; padding:22px 0 30px; border-top:1px solid var(--line); margin-top:30px; font-size:12px; }
 @media(max-width:960px) {
  .identity { background-position:right 28px center; background-size:110px auto; }
- .identity-copy { padding-right:130px; }
+ .identity-copy,.contacts { padding-right:130px; }
 }
 @media(max-width:780px) {
  :root { --section-gap:32px; --row-space:14px; --anchor-offset:148px; }
@@ -112,7 +113,7 @@ footer { display:flex; gap:22px; padding:22px 0 30px; border-top:1px solid var(-
  .site-header nav { gap:18px; }
  .identity { padding:23px 18px; background-image:none; }
  .identity-person { grid-template-columns:72px minmax(0,1fr); column-gap:17px; background-image:none; }
- .identity-copy { padding-right:0; }
+ .identity-copy,.contacts { padding-right:0; }
  .portrait { grid-row:1; align-self:start; width:72px; height:90px; min-height:0; }
  .contacts { grid-column:1 / -1; margin-top:18px; }
  h1 { font-size:29px; }
