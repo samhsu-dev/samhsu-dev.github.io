@@ -4,7 +4,7 @@
 {% macro translate(message) -%}{{ translation_map.get(message, message) }}{%- endmacro %}
 <html lang="{{ locale }}">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{{ translate("One-page research resume of Yichao Xu, PhD candidate in software security at Johns Hopkins University.") }}">
 <title>{{ translate("Yichao Xu · Research Resume") }}</title>
