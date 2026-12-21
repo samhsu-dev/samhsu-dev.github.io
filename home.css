@@ -23,7 +23,7 @@ h3 { font:600 var(--title-size)/1.5 var(--sans); color:#263d54; }
 .identity-copy { min-width:0; }
 .research-direction { line-height:1.65; }
 .research-direction + .research-direction { margin-top:14px; }
-.research-direction h3 { display:flex; align-items:center; gap:6px; margin-bottom:6px; font-size:14px; }
+.research-direction h3 { display:flex; align-items:center; gap:6px; margin-bottom:6px; font-size:13px; }
 .direction-summary { display:grid; grid-template-columns:var(--label-width) minmax(0,1fr) 14px; gap:6px var(--entry-gap); align-items:center; cursor:pointer; list-style:none; }
 .direction-summary h3 { margin-bottom:0; white-space:nowrap; }
 .direction-summary::-webkit-details-marker { display:none; }
