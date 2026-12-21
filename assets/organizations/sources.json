@@ -6,5 +6,8 @@
   "caii.png": "https://www.china-aii.com/r/cms/www/default/static/image/1.png",
   "bosch.svg": "https://www.bosch.com/media/tech/tech_images/favicon.svg",
   "jay-i-break.png": "https://avatars.githubusercontent.com/u/255762627?v=4&s=128",
-  "joern.png": "https://avatars.githubusercontent.com/u/71844681?v=4&s=128"
+  "joern.png": "https://avatars.githubusercontent.com/u/71844681?v=4&s=128",
+  "usenix.png": "Converted from https://www.usenix.org/themes/motherboard/favicon.ico",
+  "ndss.png": "Resized to 64x64 from https://www.ndss-symposium.org/wp-content/uploads/cropped-NDSS_512x512-192x192.png",
+  "dimva.png": "Padded to square and resized to 64x64 from https://www.dimva.org/dimva2025/dimvalogo.png"
 }
